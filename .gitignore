@@ -1,0 +1,23 @@
+# Arduino / ESP32
+*.hex
+*.elf
+*.bin
+*.map
+build/
+*.d
+
+# IDE
+.vscode/
+*.code-workspace
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Gecici
+*.tmp
+*.log
+*.swp
+*~
