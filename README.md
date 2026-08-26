@@ -1,36 +1,28 @@
-# 🚢 RC Bait Boat — ESP32 Gemi Kontrol Sistemi
+# RC Bait Boat — ESP32 Gemi Kontrol Sistemi
 
-> ESP32 tabanlı, WiFi üzerinden telefondan kontrol edilen RC balık yemi gemisi (bait boat) projesi.
+ESP32 tabanlı, WiFi üzerinden telefondan kontrol edilen RC balık yemi gemisi (bait boat) projesi.
 
 Orijinal RF kumandası kayıp olan bir RC balık yemi gemisini, ESP32 mikrodenetleyici ile WiFi üzerinden telefon tarayıcısından kontrol eden bir sisteme dönüştürme projesidir.
 
----
+## Proje Özeti
 
-## 📸 Proje Özeti
+- Platform: ESP32-WROOM-32U
+- Kontrol: Telefon tarayıcısı (web arayüzü)
+- Bağlantı: WiFi (telefon hotspot → ESP32 client)
+- Harita: OpenStreetMap (gerçek zamanlı GPS)
+- Menzil: ~150-250m (5dBi anten + Airgain)
 
-| Özellik | Detay |
-|---------|-------|
-| Platform | ESP32-WROOM-32U |
-| Kontrol | Telefon tarayıcısı (web arayüzü) |
-| Bağlantı | WiFi (telefon hotspot → ESP32 client) |
-| Harita | OpenStreetMap (gerçek zamanlı GPS) |
-| Menzil | ~150-250m (5dBi anten + Airgain) |
+## Özellikler
 
----
+- Joystick ile sağ/sol motor diferansiyel kontrolü (PWM hız ayarı)
+- OpenStreetMap üzerinde gerçek zamanlı GPS konumu
+- 3 eksen pusula ile yön bilgisi (QMC5883L)
+- Tek buton ile 3 yem motoru aynı anda çalıştırılır
+- Tek buton ile 4 LED aç/kapat
+- Telefon hotspot → ESP32 client modu (LTE internet kesilmez)
+- mDNS desteği — `http://gemi.local` adresi ile erişim
 
-## ✨ Özellikler
-
-- 🕹️ Joystick ile sağ/sol motor diferansiyel kontrolü (PWM hız ayarı)
-- 🗺️ OpenStreetMap üzerinde gerçek zamanlı GPS konumu
-- 🧭 3 eksen pusula ile yön bilgisi (QMC5883L)
-- 🐟 Tek buton ile 3 yem motoru aynı anda çalıştırılır
-- 💡 Tek buton ile 4 LED aç/kapat
-- 📡 Telefon hotspot → ESP32 client modu (LTE internet kesilmez)
-- 🌐 mDNS desteği — `http://gemi.local` adresi ile erişim
-
----
-
-## 🔧 Donanım
+## Donanım
 
 | Parça | Model | Açıklama |
 |-------|-------|----------|
@@ -41,11 +33,9 @@ Orijinal RF kumandası kayıp olan bir RC balık yemi gemisini, ESP32 mikrodenet
 | Batarya | 7.4V 2S LiPo | Gemide mevcut |
 | Anten | 2.4GHz 5dBi + Airgain N2420 | WiFi menzil artırıcı |
 
-→ Detaylı liste: [`docs/malzeme-listesi.md`](docs/malzeme-listesi.md)
+Detaylı liste: [`docs/malzeme-listesi.md`](docs/malzeme-listesi.md)
 
----
-
-## 📁 Klasör Yapısı
+## Klasör Yapısı
 
 ```
 gemi-kontrol/
@@ -62,9 +52,7 @@ gemi-kontrol/
 └── README.md
 ```
 
----
-
-## 🔌 Bağlantı Şeması
+## Bağlantı Şeması
 
 ```
 LiPo 7.4V
@@ -81,11 +69,9 @@ ESP32
   └── U.FL → IPEX-SMA → Airgain → 5dBi Anten
 ```
 
-→ Detay: [`docs/pin-baglantilari.md`](docs/pin-baglantilari.md)
+Detay: [`docs/pin-baglantilari.md`](docs/pin-baglantilari.md)
 
----
-
-## 🚀 Kurulum
+## Kurulum
 
 ### 1. Gereksinimler
 
@@ -95,12 +81,12 @@ ESP32
 
 ### 2. Arduino IDE Ayarları
 
-**Board Package ekle** — Preferences → Additional Board URLs:
+Board Package ekle — Preferences → Additional Board URLs:
 ```
 https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
 ```
 
-**Kütüphaneleri yükle** (Library Manager):
+Kütüphaneleri yükle (Library Manager):
 ```
 TinyGPSPlus      → Mikal Hart
 QMC5883LCompass  → MPrograms
@@ -114,7 +100,7 @@ QMC5883LCompass  → MPrograms
 const char* WIFI_SSID = "TelefonunHotspotAdi";
 const char* WIFI_PASS = "TelefonunSifresi";
 ```
-3. **Board:** ESP32 Dev Module → **Port:** COM? seç → Yükle
+3. Board: ESP32 Dev Module → Port: COM? seç → Yükle
 4. Gerekirse yükleme sırasında BOOT butonuna bas
 
 ### 4. Kullanım
@@ -123,24 +109,20 @@ const char* WIFI_PASS = "TelefonunSifresi";
 1. Telefondan kişisel erişim noktası (hotspot) aç
 2. ESP32'yi çalıştır (LiPo tak)
 3. Telefon tarayıcısında → http://gemi.local
-4. Joystick ile gemiyi kontrol et!
+4. Joystick ile gemiyi kontrol et
 ```
 
----
-
-## 🌐 Web Arayüzü
+## Web Arayüzü
 
 Telefon tarayıcısında çalışan kontrol paneli:
 
-- **Harita** — OpenStreetMap üzerinde gerçek zamanlı gemi konumu
-- **Joystick** — Dokunmatik motor kontrolü (diferansiyel sürücü)
-- **Bilgi Çubuğu** — Uydu sayısı, hız (km/h), yön (°), koordinatlar
-- **IŞIK** butonu — 4 LED aç/kapat
-- **YEM AT** butonu — 3 yem motorunu çalıştır
+- Harita — OpenStreetMap üzerinde gerçek zamanlı gemi konumu
+- Joystick — Dokunmatik motor kontrolü (diferansiyel sürücü)
+- Bilgi Çubuğu — Uydu sayısı, hız (km/h), yön (°), koordinatlar
+- IŞIK butonu — 4 LED aç/kapat
+- YEM AT butonu — 3 yem motorunu çalıştır
 
----
-
-## 📡 HTTP API
+## HTTP API
 
 | Endpoint | Parametre | Açıklama |
 |----------|-----------|----------|
@@ -150,7 +132,7 @@ Telefon tarayıcısında çalışan kontrol paneli:
 | `GET /yem` | — | Yem motorlarını çalıştır |
 | `GET /durum` | — | GPS, pusula, hız (JSON) |
 
-**`/durum` Yanıtı:**
+`/durum` yanıtı:
 ```json
 {
   "lat": 39.912345,
@@ -162,9 +144,7 @@ Telefon tarayıcısında çalışan kontrol paneli:
 }
 ```
 
----
-
-## 📶 Ağ Mimarisi
+## Ağ Mimarisi
 
 ```
 Telefon (Hotspot açık)
@@ -174,38 +154,30 @@ Telefon (Hotspot açık)
 ESP32 → Telefon hotspot'una CLIENT olarak bağlanır
 ```
 
-> **Neden bu mimari?** ESP32 kendi AP'i açınca telefon LTE'yi kaybeder, harita yüklenemez. Telefon hotspot açarsa ikisi birden çalışır.
+Neden bu mimari: ESP32 kendi AP'i açınca telefon LTE'yi kaybeder, harita yüklenemez. Telefon hotspot açarsa ikisi birden çalışır.
 
----
-
-## 📋 Proje Durumu
+## Proje Durumu
 
 - [x] Donanım bağlantıları tamamlandı
-- [x] Firmware yazıldı ve yüklendi  
+- [x] Firmware yazıldı ve yüklendi
 - [x] Web arayüzü (harita, joystick, butonlar)
 - [ ] WiFi bağlantı sorunu çözülüyor
 - [ ] Açık havada GPS fix testi
 - [ ] Pusula kalibrasyon testi
 - [ ] Gerçek suda test
 
-→ Detay: [`docs/durum.md`](docs/durum.md)
+Detay: [`docs/durum.md`](docs/durum.md)
 
----
+## Güvenlik Notu
 
-## ⚠️ Güvenlik Notu
+`gemi_kontrol.ino` içindeki WiFi bilgilerini (`WIFI_SSID` / `WIFI_PASS`) gerçek değerlerle doldurursan, commit etmeden önce tekrar placeholder'a çevir.
 
-`gemi_kontrol.ino` içindeki WiFi bilgilerini (`WIFI_SSID` / `WIFI_PASS`) gerçek değerlerle doldurursan, **commit etmeden önce tekrar placeholder'a çevir**.
-
----
-
-## 📄 Lisans
+## Lisans
 
 Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
 
----
+## Yazar
 
-## 👤 Yazar
+**Hasan Sorut** — Öğrenci Projesi
 
-**Hasan Sorut** — Öğrenci Projesi 🎓
-
-> Katkı ve önerilere açıktır!
+Katkı ve önerilere açıktır.
